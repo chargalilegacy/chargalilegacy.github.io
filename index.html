@@ -6,16 +6,20 @@
     <title>Chargali Legacy — ჩარგალი ლეგასი</title>
     <style>
         :root {
-            --bg: #f4f6f8;
-            --card: #ffffff;
-            --ink: #16222e;
-            --muted: #526375;
-            --accent: #1b365d;
-            --accent-dark: #10233d;
-            --gold: #a68246;
-            --accent-soft: #eef2f6;
-            --gold-soft: #f9f5ee;
-            --border: #d8e0e8;
+            --bg: #0f151c;
+            --bg-alt: #131b24;
+            --card: #17202b;
+            --card-soft: #1d2836;
+            --ink: #f3f5f7;
+            --muted: #a6b3c2;
+            --accent: #274c77;
+            --accent-dark: #0b1016;
+            --gold: #c8a258;
+            --gold-bright: #e0be79;
+            --accent-soft: #1d2836;
+            --gold-soft: rgba(200, 162, 88, 0.14);
+            --border: rgba(200, 162, 88, 0.22);
+            --border-subtle: rgba(255, 255, 255, 0.1);
         }
         * {
             box-sizing: border-box;
@@ -29,7 +33,8 @@
             line-height: 1.7;
         }
         .topbar {
-            background-color: var(--accent-dark);
+            background-color: rgba(11, 16, 22, 0.94);
+            backdrop-filter: blur(10px);
             color: #ffffff;
             padding: 14px 24px;
             display: flex;
@@ -40,18 +45,18 @@
             position: sticky;
             top: 0;
             z-index: 20;
-            border-bottom: 2px solid var(--gold);
+            border-bottom: 1px solid var(--border);
         }
         .brand-top {
             font-weight: bold;
             letter-spacing: 0.8px;
             font-size: 0.92rem;
-            color: #f3ece0;
+            color: var(--gold-bright);
         }
         .lang-switch button {
             background: transparent;
             color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.35);
             padding: 7px 14px;
             border-radius: 5px;
             cursor: pointer;
@@ -63,19 +68,21 @@
         .lang-switch button:hover {
             background: var(--gold);
             border-color: var(--gold);
-            color: #ffffff;
+            color: #0b1016;
         }
         .hero {
-            background: linear-gradient(135deg, #10233d 0%, #1d3f66 60%, #274c77 100%);
+            background:
+                radial-gradient(circle at 80% 20%, rgba(200, 162, 88, 0.16), transparent 45%),
+                linear-gradient(135deg, #0b1016 0%, #152232 58%, #1d324a 100%);
             color: #ffffff;
             padding: 56px 24px;
             text-align: center;
-            border-bottom: 3px solid var(--gold);
+            border-bottom: 2px solid var(--gold);
         }
         .hero .tag {
             font-size: 0.85rem;
             letter-spacing: 1.8px;
-            color: #e3c99b;
+            color: var(--gold-bright);
             font-weight: bold;
             margin-bottom: 10px;
         }
@@ -88,7 +95,7 @@
             max-width: 780px;
             margin: 0 auto 28px;
             font-size: 1.05rem;
-            opacity: 0.95;
+            color: #dce3eb;
         }
         .stats {
             display: grid;
@@ -98,8 +105,8 @@
             margin: 0 auto;
         }
         .stat-box {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(212, 179, 118, 0.45);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(200, 162, 88, 0.35);
             border-radius: 8px;
             padding: 14px;
         }
@@ -107,7 +114,7 @@
             display: block;
             font-size: 1.25rem;
             margin-bottom: 4px;
-            color: #f0d7a7;
+            color: var(--gold-bright);
         }
         .container {
             max-width: 960px;
@@ -116,14 +123,14 @@
         }
         section {
             background: var(--card);
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-subtle);
             border-radius: 10px;
             padding: 28px;
             margin-bottom: 24px;
-            box-shadow: 0 3px 10px rgba(16, 35, 61, 0.05);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
         }
         .sec-num {
-            color: var(--gold);
+            color: var(--gold-bright);
             font-weight: bold;
             font-size: 0.88rem;
             letter-spacing: 1.1px;
@@ -131,17 +138,21 @@
         }
         h2 {
             margin: 0 0 14px;
-            color: var(--accent);
+            color: var(--ink);
             font-size: 1.5rem;
         }
         h3 {
             margin: 20px 0 8px;
-            color: var(--ink);
+            color: var(--gold-bright);
             font-size: 1.15rem;
+        }
+        p {
+            color: #dce3eb;
         }
         ul {
             padding-left: 20px;
             margin: 10px 0;
+            color: #dce3eb;
         }
         li {
             margin-bottom: 6px;
@@ -162,20 +173,20 @@
             margin-top: 14px;
         }
         .mini-card {
-            background: var(--accent-soft);
-            border: 1px solid var(--border);
-            border-top: 3px solid var(--accent);
+            background: var(--card-soft);
+            border: 1px solid var(--border-subtle);
+            border-top: 3px solid var(--gold);
             border-radius: 8px;
             padding: 16px;
         }
         .mini-card strong {
             display: block;
-            color: var(--accent);
+            color: var(--gold-bright);
             margin-bottom: 6px;
         }
         .mini-card p {
             margin: 0;
-            color: var(--ink);
+            color: #dce3eb;
             font-size: 0.95rem;
         }
         .genealogy {
@@ -183,22 +194,25 @@
             flex-wrap: wrap;
             align-items: center;
             gap: 8px;
-            background: var(--accent-soft);
+            background: var(--card-soft);
             border: 1px solid var(--border);
             padding: 14px 16px;
             border-radius: 8px;
             font-weight: bold;
-            color: var(--accent);
+            color: var(--gold-bright);
             margin: 14px 0;
         }
         .media-card {
-            border: 1px solid var(--border);
-            background: #f9fbfc;
+            border: 1px solid var(--border-subtle);
+            background: var(--card-soft);
             border-radius: 8px;
             padding: 12px;
             text-align: center;
             color: var(--muted);
             font-size: 0.92rem;
+        }
+        .media-card strong {
+            color: var(--ink);
         }
         .media-card img {
             width: 100%;
@@ -208,36 +222,143 @@
             display: block;
             margin-bottom: 8px;
         }
-        .links-list a {
-            display: inline-block;
-            margin: 6px 10px 6px 0;
-            padding: 9px 15px;
+        .links-list {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .links-list a,
+        .links-list .elite-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 16px;
             border-radius: 6px;
-            background: var(--accent);
-            color: #ffffff;
+            background: linear-gradient(135deg, #c8a258 0%, #b38c42 100%);
+            color: #0b1016;
             text-decoration: none;
             font-weight: bold;
-            font-size: 0.92rem;
-            transition: background 0.2s ease;
+            font-size: 0.9rem;
+            border: 1px solid rgba(224, 190, 121, 0.55);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            transition: all 0.2s ease;
         }
-        .links-list a:hover {
-            background: var(--accent-dark);
+        .links-list a:hover,
+        .links-list .elite-btn:hover {
+            background: linear-gradient(135deg, #dfb96d 0%, #c8a258 100%);
+            transform: translateY(-1px);
         }
-        .links-list a.secondary {
-            background: var(--gold-soft);
-            color: var(--accent);
+        .links-list a.secondary,
+        .links-list .elite-btn.secondary {
+            background: var(--card-soft);
+            color: var(--gold-bright);
+            border: 1px solid var(--border);
+        }
+        .links-list a.secondary:hover,
+        .links-list .elite-btn.secondary:hover {
+            background: #243244;
+            border-color: var(--gold);
+        }
+
+        /* სიახლის დამატების ფუნქცია */
+        .news-form {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 20px;
+            background: var(--card-soft);
+            border: 1px solid var(--border-subtle);
+            padding: 18px;
+            border-radius: 8px;
+        }
+        .news-form input,
+        .news-form textarea {
+            width: 100%;
+            padding: 11px 13px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: #0f151c;
+            color: var(--ink);
+            font-family: Arial, sans-serif;
+            font-size: 0.95rem;
+        }
+        .news-form input:focus,
+        .news-form textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        .news-form textarea {
+            min-height: 95px;
+            resize: vertical;
+        }
+        .news-submit {
+            justify-self: start;
+            padding: 10px 18px;
+            border-radius: 6px;
             border: 1px solid var(--gold);
+            background: var(--gold);
+            color: #0b1016;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
         }
-        .links-list a.secondary:hover {
-            background: #efe6d5;
+        .news-submit:hover {
+            background: var(--gold-bright);
         }
+        .news-list {
+            display: grid;
+            gap: 12px;
+        }
+        .news-item {
+            background: var(--card-soft);
+            border: 1px solid var(--border-subtle);
+            border-left: 4px solid var(--gold);
+            border-radius: 8px;
+            padding: 15px 18px;
+        }
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.84rem;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+        .news-item h4 {
+            margin: 0 0 6px;
+            color: var(--gold-bright);
+            font-size: 1.05rem;
+        }
+        .news-item p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+        .news-delete {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 4px;
+            padding: 3px 9px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .news-delete:hover {
+            color: #f49b9b;
+            border-color: rgba(244, 155, 155, 0.45);
+        }
+
         footer {
             text-align: center;
             padding: 28px 18px 40px;
             color: var(--muted);
             font-size: 0.9rem;
-            border-top: 1px solid var(--border);
-            background: #eef1f5;
+            border-top: 1px solid var(--border-subtle);
+            background: var(--accent-dark);
+        }
+        footer strong {
+            color: var(--gold-bright);
         }
         .hidden {
             display: none;
@@ -311,6 +432,9 @@
                 </ul>
                 <p><strong>დაკავშირება:</strong> chargalilegacy@gmail.com</p>
                 <p><strong>ჩარგალი ლეგასი — გახდი ისტორიის ნაწილი (200 კვ.მ):</strong> საკოტეჯე შეთავაზება (KA) • Chargali Legacy — Investment &amp; Partnership • ინვესტიცია და პარტნიორობა (EN)</p>
+                <div class="links-list">
+                    <a href="https://chargalilegacy.github.io/chargali-select/" target="_blank" rel="noopener noreferrer">Chargali Select — საერთაშორისო სავაჭრო პლატფორმა ↗</a>
+                </div>
             </section>
 
             <section>
@@ -420,16 +544,30 @@
             </section>
 
             <section>
+                <div class="sec-num">07 • სიახლეები და განახლებები</div>
+                <h2>სიახლის დამატება</h2>
+                <p>დაამატეთ ახალი განცხადება, პროექტის განახლება ან ინფორმაცია.</p>
+                <form class="news-form" id="newsForm-ka">
+                    <input type="text" id="newsTitle-ka" placeholder="სიახლის სათაური..." required>
+                    <textarea id="newsBody-ka" placeholder="სიახლის ტექსტი..." required></textarea>
+                    <button type="submit" class="news-submit">სიახლის დამატება +</button>
+                </form>
+                <div class="news-list" id="newsList-ka"></div>
+            </section>
+
+            <section>
                 <div class="sec-num">CONTACT &amp; OFFICIAL CHANNELS</div>
                 <h2>დაუკავშირდით Chargali Legacy-ს</h2>
                 <p>საინვესტიციო შეთავაზებების, სტრატეგიული პარტნიორობის ან პროექტის განვითარების საკითხებზე დეტალები განიხილება პირადი კომუნიკაციისა და ურთიერთშეთანხმების საფუძველზე.</p>
-                <p>📍 სოფელი ჩარგალი, ფშავი • დუშეთის მუნიციპალიტეტი • მცხეთა-მთიანეთი, საქართველო</p>
                 <div class="links-list">
+                    <span class="elite-btn secondary">📍 სოფელი ჩარგალი, ფშავი • დუშეთის მუნიციპალიტეტი • მცხეთა-მთიანეთი, საქართველო</span>
+                    <a href="tel:+995599426782" class="elite-btn secondary">📞 +995 599 42 67 82</a>
                     <a href="https://maps.app.goo.gl/hKShgvBdNiuU8UCW7" target="_blank">🗺️ Google Maps ↗</a>
                     <a href="https://wa.me/995599426782" target="_blank" class="secondary">💬 WhatsApp (+995 599 42 67 82) ↗</a>
                     <a href="mailto:chargalilegacy@gmail.com">✉️ chargalilegacy@gmail.com</a>
                     <a href="https://chargali-legacy.blogspot.com/" target="_blank" class="secondary">🌐 Official Blog (Blogger) ↗</a>
                     <a href="https://chargalilegacy.github.io/" target="_blank" class="secondary">Chargali Legacy Hub ↗</a>
+                    <a href="https://chargalilegacy.github.io/chargali-select/" target="_blank" rel="noopener noreferrer" class="secondary">Chargali Select ↗</a>
                 </div>
             </section>
         </main>
@@ -479,6 +617,9 @@
                 <div class="sec-num">02 · PHASE I</div>
                 <h2>Cottage Investment &amp; Partnership</h2>
                 <p>In the first phase, Chargali Legacy offers cottage plots of approximately 200 m² each in Chargali village, with individual terms, legal ownership/construction options aligned with the architectural concept, and private consultation via <strong>chargalilegacy@gmail.com</strong>.</p>
+                <div class="links-list">
+                    <a href="https://chargalilegacy.github.io/chargali-select/" target="_blank" rel="noopener noreferrer">Chargali Select — International Trade Platform ↗</a>
+                </div>
             </section>
 
             <section>
@@ -576,16 +717,30 @@
             </section>
 
             <section>
+                <div class="sec-num">07 · NEWS &amp; UPDATES</div>
+                <h2>Add News</h2>
+                <p>Publish a new announcement, project update, or note.</p>
+                <form class="news-form" id="newsForm-en">
+                    <input type="text" id="newsTitle-en" placeholder="News headline..." required>
+                    <textarea id="newsBody-en" placeholder="News details..." required></textarea>
+                    <button type="submit" class="news-submit">Add News +</button>
+                </form>
+                <div class="news-list" id="newsList-en"></div>
+            </section>
+
+            <section>
                 <div class="sec-num">CONTACT &amp; OFFICIAL CHANNELS</div>
                 <h2>Connect with Chargali Legacy</h2>
                 <p>Investment inquiries, strategic partnerships, and development discussions are handled through direct communication and mutual agreement.</p>
-                <p>📍 Chargali Village, Pshavi • Dusheti Municipality • Mtskheta-Mtianeti, Georgia</p>
                 <div class="links-list">
+                    <span class="elite-btn secondary">📍 Chargali Village, Pshavi • Dusheti Municipality • Mtskheta-Mtianeti, Georgia</span>
+                    <a href="tel:+995599426782" class="elite-btn secondary">📞 +995 599 42 67 82</a>
                     <a href="https://maps.app.goo.gl/hKShgvBdNiuU8UCW7" target="_blank">🗺️ Google Maps ↗</a>
                     <a href="https://wa.me/995599426782" target="_blank" class="secondary">💬 WhatsApp (+995 599 42 67 82) ↗</a>
                     <a href="mailto:chargalilegacy@gmail.com">✉️ chargalilegacy@gmail.com</a>
                     <a href="https://chargali-legacy.blogspot.com/" target="_blank" class="secondary">🌐 Official Blog (Blogger) ↗</a>
                     <a href="https://chargalilegacy.github.io/" target="_blank" class="secondary">Chargali Legacy Hub ↗</a>
+                    <a href="https://chargalilegacy.github.io/chargali-select/" target="_blank" rel="noopener noreferrer" class="secondary">Chargali Select ↗</a>
                 </div>
             </section>
         </main>
@@ -616,7 +771,96 @@
                 btnEn.classList.remove('active');
                 document.documentElement.lang = 'ka';
             }
+            renderNews();
         }
+
+        const NEWS_KEY = 'chargaliLegacyNews_v1';
+
+        function loadNews() {
+            try {
+                const raw = localStorage.getItem(NEWS_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {}
+            return [];
+        }
+
+        function saveNews(items) {
+            try {
+                localStorage.setItem(NEWS_KEY, JSON.stringify(items));
+            } catch (e) {}
+        }
+
+        function renderNews() {
+            const items = loadNews();
+            ['ka', 'en'].forEach(lang => {
+                const listEl = document.getElementById('newsList-' + lang);
+                if (!listEl) return;
+                listEl.innerHTML = '';
+                items.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'news-item';
+
+                    const meta = document.createElement('div');
+                    meta.className = 'news-meta';
+
+                    const dateSpan = document.createElement('span');
+                    dateSpan.textContent = item.date || '';
+
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = 'news-delete';
+                    delBtn.textContent = lang === 'ka' ? 'წაშლა' : 'Delete';
+                    delBtn.addEventListener('click', () => {
+                        const updated = loadNews().filter(n => n.id !== item.id);
+                        saveNews(updated);
+                        renderNews();
+                    });
+
+                    meta.appendChild(dateSpan);
+                    meta.appendChild(delBtn);
+
+                    const titleEl = document.createElement('h4');
+                    titleEl.textContent = item.title;
+
+                    const bodyEl = document.createElement('p');
+                    bodyEl.textContent = item.body;
+
+                    card.appendChild(meta);
+                    card.appendChild(titleEl);
+                    card.appendChild(bodyEl);
+                    listEl.appendChild(card);
+                });
+            });
+        }
+
+        ['ka', 'en'].forEach(lang => {
+            const form = document.getElementById('newsForm-' + lang);
+            if (!form) return;
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const titleInput = document.getElementById('newsTitle-' + lang);
+                const bodyInput = document.getElementById('newsBody-' + lang);
+                const title = titleInput.value.trim();
+                const body = bodyInput.value.trim();
+                if (!title || !body) return;
+
+                const items = loadNews();
+                items.unshift({
+                    id: 'news-' + Date.now(),
+                    title: title,
+                    body: body,
+                    date: new Date().toISOString().slice(0, 10)
+                });
+                saveNews(items);
+                form.reset();
+                renderNews();
+            });
+        });
+
+        renderNews();
     </script>
 </body>
 </html>
