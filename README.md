@@ -1,87 +1,41 @@
-# CHARGALI LEGACY — ჩარგალი ლეგასი
+# Chargali Legacy — ჩარგალი ლეგასი
 
-[![Official Hub](https://img.shields.io/badge/CHARGALI_LEGACY-Official_Hub-c8a258?style=for-the-badge)](https://chargalilegacy.github.io/)
-[![Chargali Select](https://img.shields.io/badge/CHARGALI_SELECT-B2B_Platform-17202b?style=for-the-badge)](https://chargalilegacy.github.io/chargali-select/)
-[![Official Blog](https://img.shields.io/badge/Blogger-Official_Blog-274c77?style=for-the-badge)](https://chargali-legacy.blogspot.com/)
+ვებ-პლატფორმა **Chargali Legacy**-ისთვის (`index.html`) — დამოუკიდებელი კერძო განვითარების ინიციატივა ფშავში, სოფელ ჩარგალში (დუშეთის მუნიციპალიტეტი, მცხეთა-მთიანეთი, საქართველო), რომელიც აერთიანებს ბუნებრივ გარემოს, საგვარეულო მეხსიერებას, ლიტერატურულ მემკვიდრეობას, საკოტეჯე/საინვესტიციო ხედვას და 6-საათიანი სინქრონიზაციის სიახლეების ბლოკს.
 
-> **Nature. Vision. Investment. — Preserving Heritage. Building the Future.**  
-> **ბუნება. ხედვა. ინვესტიცია. — მემკვიდრეობის შენარჩუნება. მომავლის შექმნა.**
+## ძირითადი სექციები და ფუნქციონალი
 
-An independent private development initiative located in **Chargali village, Pshavi** (Dusheti Municipality, Mtskheta-Mtianeti, Georgia), uniting mountain nature, family memory, literary heritage, and sustainable hospitality.
+* **ორენოვანი ინტერფეისი (`ქართული` / `English`):** სრული გადართვა ქართულ (`#lang-ka`) და ინგლისურ (`#lang-en`) ვერსიებს შორის (`setLang('ka' | 'en')`).
+* **ჰერო სექცია:** პროექტის მიმოხილვა და 3 ძირითადი მაჩვენებელი (`~1 200 მ / m` ზღვის დონიდან, `~80 კმ / km` თბილისიდან, `~200 მ² / m²` საკოტეჯე ნაკვეთები — I ეტაპი).
+* **01 • პროექტის შესახებ / ABOUT THE PROJECT:** ჩარგლის მდებარეობა, ბუნებრივი გარემო და ხედვის სამი ძირითადი მიმართულება.
+* **02 • პირველი ეტაპი / PHASE I:** ~200 მ² საკოტეჯე საინვესტიციო შეთავაზების პირობები და ბმული **Chargali Select** პლატფორმაზე (`https://chargalilegacy.github.io/chargali-select/`).
+* **03 • გრძელვადიანი ხედვა და სტრატეგია / LONG-TERM VISION:** 6 მიმართულების ბარათი (`.grid-2` / `.mini-card`), მათ შორის მთის სტუმართმოყვარეობა, ბუნება და რეკრეაცია, ოჯახური ისტორია და ლიტერატურა, ადგილობრივი პროდუქტები, პარტნიორობა და ინვესტიცია, ასევე ბოწახის მიმართულება.
+* **04 • ისტორია და საგვარეულო მეხსიერება / HERITAGE & FAMILY MEMORY:** რაზიკაშვილების საგვარეულო არქივი და გენეალოგიური ხაზი (`IMEDA` → `BERO` → `NADIRA'S BRANCH` → `NADIRA` → `GRIGOL` → `TAMARA “KRAZANA”` → `DIANA`).
+* **05 • ჩარგლის პანორამა, ბუნება და ხედვა / CHARGALI PANORAMA & NATURE:** ფოტოგალერეა (`.media-card`).
+* **06 • ლიტერატურული ინიციატივა / LITERARY INITIATIVE:** ვაჟა-ფშაველას ნაწარმოებების თანამედროვე ადაპტაციები (ავტორი / ადაპტაცია: ვახტანგ იმერლიშვილი) — *„სტუმარ-მასპინძელი“ / „Host and Guest“* და *„შვლის ნუკრის ნაამბობი“ / „The Fawn’s Tale“* ქართულ, ინგლისურ და არაბულ გამოცემებზე ბმულებით.
+* **07 • სიახლეები და განახლებები / NEWS & UPDATES:**
+  * `.feed-cycle-box`: `Unified Feed Stand-By · 6h Cycle` ბეიჯი, `ბოლო სინქრონიზაცია` / `შემდეგი 6h ციკლი` დროის მაჩვენებელი (12-საათიანი ფორმატით) და `განახლება (6h Sync)` ღილაკი (`triggerSixHourSync(true)`), 6-საათიანი (`6 * 60 * 60 * 1000` ms) ციკლით (`chargaliLegacyFeedCycle_6h_v1`).
+  * `.feed-standby-card`: სტატუსის ბლოკი დამტკიცებული ჩანაწერების ლოდინის შესახებ (წყაროები: UN Tourism, World Bank, AfDB, UNCTAD, UN, ITC და ოფიციალური ტურიზმის უწყებები; კატეგორიები A/B/C).
+  * სიახლის დამატების ფორმები (`#newsForm-ka`, `#newsForm-en`), წაშლის ღილაკი და ლოკალური შენახვა `localStorage`-ში (`chargaliLegacyNews_v1`).
+* **კონტაქტი და ოფიციალური არხები:** ლოკაცია, ტელეფონი (`+995 599 42 67 82`), Google Maps, WhatsApp, ელფოსტა (`chargalilegacy@gmail.com`), Official Blog (`https://chargali-legacy.blogspot.com/`), Chargali Legacy Hub (`https://chargalilegacy.github.io/`) და Chargali Select.
 
----
+## ფაილები და აქტივები
 
-## Quick Navigation
+პროექტი იყენებს `index.html` ფაილს და იმავე დირექტორიაში განთავსებულ სურათებს:
+* `20260819_125958.jpg` — ჩარგლის მთის პანორამა და ხეობა
+* `6_Photos.jpg` — ჩარგლის მწვანე ფერდობები
+* `Screenshot_20261107_095513_Photos.jpg` — ჩარგლის ბუნება და ფლორა
+* `photo_clean.jpg` — ბუნებრივი გარემო და ხეხილი
+* `ef9cefa7c0c8281086e5a288ccf3b814.jpg` — არქიტექტურული და განვითარების ხედვა
+* `51711_2.jpg` — ტერიტორიის ხედი და გარემო
 
-<p>
-  <a href="https://chargalilegacy.github.io/" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/badge/Chargali_Legacy_Hub-c8a258?style=for-the-badge" alt="Chargali Legacy Hub">
-  </a>
-  <a href="https://chargalilegacy.github.io/chargali-select/" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/badge/Chargali_Select_(B2B)-17202b?style=for-the-badge" alt="Chargali Select">
-  </a>
-  <a href="https://chargali-legacy.blogspot.com/" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/badge/Official_Blog-274c77?style=for-the-badge" alt="Official Blog">
-  </a>
-</p>
+## გაშვება და გამოქვეყნება
 
----
+1. განათავსეთ `index.html` და ზემოთ ჩამოთვლილი სურათები ერთ საქაღალდეში.
+2. ატვირთეთ რეპოზიტორიუმში და გამოაქვეყნეთ **GitHub Pages**-ის საშუალებით (`Settings → Pages → Deploy from a branch`).
 
-## Key Location Metrics
-* **Altitude:** ~1,200 m above sea level
-* **Distance:** ~80 km from Tbilisi
-* **Phase I Offer:** ~200 m² cottage plots in Chargali village
+## კონტაქტი
 
----
-
-## Project Overview & Structure
-
-### 01 · About the Project
-* Respecting the natural environment and authentic highland character of Chargali.
-* Developing responsible mountain hospitality and nature-based tourism.
-* Preserving family history and Georgian literary heritage connected with Vazha-Pshavela.
-
-### 02 · Phase I — Cottage Investment Offer
-* Selected cottage plots (~200 m² each) available through individual agreement.
-* Legal ownership and construction options aligned with the unified architectural concept of Chargali Legacy.
-* Direct access to **[CHARGALI SELECT](https://chargalilegacy.github.io/chargali-select/)** — the international B2B trade platform of Chargali Legacy.
-
-### 03 · Long-Term Vision & Strategy
-1. **Mountain Hospitality** — Ethno-style cottages and nature-aligned guest infrastructure.
-2. **Nature-Based Tourism & Recreation** — Hiking trails, equestrian routes, panoramic viewpoints, and future zip-line and trout pond concepts.
-3. **Family Memory & Literature** — Razikashvili family archive, ethnographic corner, and literary heritage.
-4. **Local Products & Experience** — Pshavi cuisine, local produce, crafts, and rural enterprise support.
-5. **Partnerships & Investment** — Cooperation with private investors, hospitality operators, and strategic partners.
-6. **Botsakhi Direction** — Long-term mountain recreation, wellness spaces, and nature trails above Chargali.
-
-### 04 · Heritage & Family Memory
-* **Razikashvili Genealogical Line (Nadira's Branch):**  
-  `IMEDA` → `BERO` → `NADIRA'S BRANCH` → `NADIRA` → `GRIGOL` → `TAMARA “KRAZANA”` → `DIANA`
-
-### 05 · Chargali Panorama & Visuals
-* High-resolution visual gallery featuring Chargali mountain panoramas, forested slopes, highland flora, and architectural concepts.
-
-### 06 · Literary Initiative (Vazha-Pshavela Adaptations)
-* **Host and Guest (`სტუმარ-მასპინძელი`):** [GE](https://mediterraneanco-sketch.github.io/hg/ge.html) · [EN](https://mediterraneanco-sketch.github.io/hg/) · [AR](https://mediterraneanco-sketch.github.io/hg/ar.html)
-* **The Fawn’s Tale (`შვლის ნუკრის ნაამბობი`):** [EN](https://mediterraneanco-sketch.github.io/fawns-tale/) · [AR](https://mediterraneanco-sketch.github.io/fawns-tale/ar.html)
-
-### 07 · News & Updates Module
-* Interactive client-side news publishing system (`localStorage`) supporting both Georgian (`ქართული`) and English (`English`).
-
----
-
-## Website Features
-* **Elite Dark Theme** — Deep midnight-navy & charcoal palette (`#0f151c` / `#17202b`) accented with warm gold (`#c8a258`).
-* **Bilingual Switch (`KA` / `EN`)** — Instant switching between Georgian and English versions.
-* **Interactive News Board** — Add and manage announcements directly on the page.
-* **Direct Action Buttons** — One-click access to Location, Phone Call, WhatsApp, Email, Google Maps, Official Blog, and Chargali Select.
-
----
-
-## Contact & Official Channels
-* **Location:** Chargali Village, Pshavi • Dusheti Municipality • Mtskheta-Mtianeti, Georgia ([Google Maps](https://maps.app.goo.gl/hKShgvBdNiuU8UCW7))
-* **Phone / WhatsApp:** `+995 599 42 67 82` ([WhatsApp Direct](https://wa.me/995599426782))
-* **Email:** `chargalilegacy@gmail.com`
-* **Commercial Platform:** [CHARGALI SELECT](https://chargalilegacy.github.io/chargali-select/)
-
-© 2026 **CHARGALI LEGACY**. Nature. Heritage. Experience. Long-Term Vision.
+* **ლოკაცია:** სოფელი ჩარგალი, ფშავი, დუშეთის მუნიციპალიტეტი, მცხეთა-მთიანეთი, საქართველო
+* **ტელეფონი / WhatsApp:** `+995 599 42 67 82`
+* **ელფოსტა:** `chargalilegacy@gmail.com`
+* **ოფიციალური ბლოგი:** `https://chargali-legacy.blogspot.com/`
